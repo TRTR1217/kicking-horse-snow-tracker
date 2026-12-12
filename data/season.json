@@ -1,7 +1,6 @@
-
 {
   "season_id": "2026-27",
-  "season_total_cm": 153,
-  "last_timestamp": null,
-  "last_hn24_cm": null
+  "season_total_cm": 153.0,
+  "last_timestamp": "2026-12-12T16:00:00-06:00",
+  "last_hn24_cm": 0.0
 }
