@@ -1,0 +1,264 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#172d36">
+<title>Kicking Horse Snow Tracker</title>
+
+<style>
+:root {
+  --navy: #172d36;
+  --teal: #176b70;
+  --background: #edf2f3;
+  --muted: #71838a;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--background);
+  color: var(--navy);
+  font-family: Arial, sans-serif;
+}
+
+header {
+  background: var(--navy);
+  color: white;
+  padding: 25px 20px;
+}
+
+header h1 {
+  margin: 0;
+  font-size: 25px;
+  letter-spacing: 1.5px;
+}
+
+header p {
+  color: #c4d4d9;
+  margin-bottom: 0;
+}
+
+main {
+  max-width: 900px;
+  margin: auto;
+  padding: 18px;
+}
+
+.station {
+  font-size: 13px;
+  color: var(--muted);
+  margin: 0 0 15px;
+}
+
+.metrics {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+}
+
+.metric {
+  background: white;
+  border-radius: 13px;
+  padding: 17px 12px;
+  box-shadow: 0 2px 8px #18313b10;
+}
+
+.metric-label {
+  font-size: 11px;
+  font-weight: bold;
+  color: var(--muted);
+  letter-spacing: .4px;
+}
+
+.metric-value {
+  font-size: 29px;
+  font-weight: bold;
+  margin: 13px 0 5px;
+}
+
+.metric-unit {
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.updated {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin: 17px 0 25px;
+  font-size: 12px;
+  color: var(--muted);
+}
+
+button {
+  border: 0;
+  background: var(--teal);
+  color: white;
+  padding: 11px 17px;
+  border-radius: 8px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+h2 {
+  font-size: 17px;
+  margin: 25px 0 12px;
+}
+
+.video {
+  background: #000;
+  border-radius: 13px;
+  overflow: hidden;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+}
+
+.video iframe {
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+footer {
+  text-align: center;
+  color: var(--muted);
+  font-size: 11px;
+  padding: 25px 10px;
+}
+
+@media(max-width:650px) {
+  .metrics {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .metric-value {
+    font-size: 27px;
+  }
+}
+
+@media(max-width:360px) {
+  .metric-value {
+    font-size: 23px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <h1>❄ KICKING HORSE</h1>
+  <p>DOGTOOTH SNOW TRACKER</p>
+</header>
+
+<main>
+
+  <p class="station">
+    DOGTOOTH SNOW STUDY PLOT · 2,060 METRES
+  </p>
+
+  <section class="metrics">
+
+    <div class="metric">
+      <div class="metric-label">FRESH SNOW</div>
+      <div class="metric-value" id="fresh">--</div>
+      <div class="metric-unit">cm since last reading</div>
+    </div>
+
+    <div class="metric">
+      <div class="metric-label">24 HOUR SNOW</div>
+      <div class="metric-value" id="snow24">--</div>
+      <div class="metric-unit">cm · snow board</div>
+    </div>
+
+    <div class="metric">
+      <div class="metric-label">SEASON TOTAL</div>
+      <div class="metric-value" id="season">--</div>
+      <div class="metric-unit">cm cumulative</div>
+    </div>
+
+    <div class="metric">
+      <div class="metric-label">AIR TEMPERATURE</div>
+      <div class="metric-value" id="temperature">--</div>
+      <div class="metric-unit">°C</div>
+    </div>
+
+  </section>
+
+  <div class="updated">
+    <span id="updated">Loading weather readings...</span>
+    <button onclick="loadWeather()">↻ Refresh</button>
+  </div>
+
+  <h2>DOGTOOTH LIVE WEBCAM</h2>
+
+  <div class="video">
+    <iframe
+      src="https://www.youtube.com/embed/ZNJwFLax4A4"
+      title="Kicking Horse Dogtooth Webcam"
+      allow="autoplay; encrypted-media; picture-in-picture"
+      allowfullscreen>
+    </iframe>
+  </div>
+
+  <h2>DATA SOURCE</h2>
+  <p>
+    <a href="https://kickinghorseresort.com/conditions/advanced-weather-data/"
+       target="_blank" rel="noopener">
+       Official Kicking Horse Advanced Weather Data ↗
+    </a>
+  </p>
+
+  <footer>
+    Kicking Horse Mountain Resort · Golden, BC<br>
+    Weather data refreshes hourly.
+    Snowfall accumulation is subject to sensor accuracy.
+  </footer>
+
+</main>
+
+<script>
+async function loadWeather() {
+  const updated = document.getElementById("updated");
+
+  try {
+    const response = await fetch(
+      "./data/latest.json?t=" + Date.now(),
+      { cache: "no-store" }
+    );
+
+    if (!response.ok) throw new Error("Weather unavailable");
+
+    const d = await response.json();
+
+    document.getElementById("fresh").textContent =
+      d.fresh_snow_cm ?? "--";
+
+    document.getElementById("snow24").textContent =
+      d.snow_24h_cm ?? "--";
+
+    document.getElementById("season").textContent =
+      d.season_total_cm ?? "--";
+
+    document.getElementById("temperature").textContent =
+      d.air_temp_c ?? "--";
+
+    updated.textContent =
+      "Last updated: " +
+      new Date(d.updated).toLocaleString();
+
+  } catch (error) {
+    updated.textContent =
+      "Weather data temporarily unavailable";
+  }
+}
+
+loadWeather();
+setInterval(loadWeather, 60 * 60 * 1000);
+</script>
+
+</body>
+</html>
