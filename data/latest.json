@@ -4,10 +4,10 @@
   "fresh_snow_cm": 0.0,
   "snow_24h_cm": 0.0,
   "season_total_cm": 153.0,
-  "air_temp_c": -15.8,
-  "snow_depth_cm": 79.0,
+  "air_temp_c": -17.0,
+  "snow_depth_cm": 81.0,
   "hourly_precip_mmwe": 0.0,
-  "updated": "2026-12-12T18:07:11.523148-06:00",
-  "source_time": "2026-12-12T18:00:00-06:00",
+  "updated": "2026-12-12T19:50:13.158188-06:00",
+  "source_time": "2026-12-12T19:00:00-06:00",
   "source": "https://mountainweather.ca/data/DOGFTP.HTM"
 }
