@@ -4,7 +4,10 @@ name: Update Dogtooth Snow Tracker
 on:
   schedule:
     - cron: "7 * * * *"
-
+    - cron: "21 * * * *"
+    - cron: "35 * * * *"
+    - cron: "49 * * * *"
+    
   workflow_dispatch:
 
 permissions:
