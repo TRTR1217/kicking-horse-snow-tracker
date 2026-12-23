@@ -7,7 +7,7 @@
   "air_temp_c": -15.0,
   "snow_depth_cm": 98.0,
   "hourly_precip_mmwe": 0.1,
-  "updated": "2026-12-23T13:48:17.712094-06:00",
+  "updated": "2026-12-23T13:57:29.136753-06:00",
   "source_time": "2026-12-23T13:00:00-06:00",
   "source": "https://mountainweather.ca/data/DOGFTP.HTM"
 }
