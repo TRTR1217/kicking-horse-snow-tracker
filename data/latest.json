@@ -1,13 +1,13 @@
 {
   "station": "Dogtooth Snow Study Plot",
   "elevation_m": 2060,
-  "fresh_snow_cm": 1.0,
+  "fresh_snow_cm": 0.0,
   "snow_24h_cm": 11.0,
   "season_total_cm": 250.0,
   "air_temp_c": -11.3,
   "snow_depth_cm": 108.0,
   "hourly_precip_mmwe": 0.8,
-  "updated": "2026-12-24T10:18:45.259744-06:00",
+  "updated": "2026-12-24T10:27:31.040817-06:00",
   "source_time": "2026-12-24T10:00:00-06:00",
   "source": "https://mountainweather.ca/data/DOGFTP.HTM"
 }
